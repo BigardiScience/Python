@@ -1,27 +1,28 @@
 # Automatizar
 
-Estudos de automação e IA com Python.
+Onde eu brinco de fazer o computador trabalhar sozinho.
 
-## Projetos
+## Robô de consulta de ordem de compra
 
-### Robô de consulta de Ordem de Compra (`Projetos/AcessoSO.py`)
-Automação de tela (RPA) com **pyautogui**: o robô abre o ERP, faz login, entra em Ordens de Compra e
-pesquisa a SO informada, sem ninguém tocar no mouse.
+[`Projetos/AcessoSO.py`](./Projetos/AcessoSO.py)
 
-- senha digitada com `getpass` (não aparece na tela);
-- posições dos cliques num só lugar (`POSICOES`) e modo `calibrar` para ajustá-las;
-- parada de emergência: mouse no canto superior esquerdo da tela.
+Consultar uma ordem de compra no ERP era sempre o mesmo caminho: abrir, logar, entrar em Ordens de Compra e pesquisar. Então fiz um robô com `pyautogui` que faz isso por mim.
+
+A senha é digitada com `getpass`, então não aparece na tela. As posições dos cliques ficam todas num lugar só, e tem um modo `calibrar` pra descobrir as coordenadas no seu monitor. Se der algo errado, é só jogar o mouse no canto de cima da tela que ele para.
 
 ```bash
 pip install pyautogui
-python Projetos/AcessoSO.py            # consulta
-python Projetos/AcessoSO.py calibrar   # mostra a posição do mouse
+python Projetos/AcessoSO.py            # faz a consulta
+python Projetos/AcessoSO.py calibrar   # mostra onde o mouse está
 ```
 
-### Análise de produto com Árvore de Decisão (`Projetos/AnalisedeProduto.py`)
-Machine learning com **scikit-learn**: prevê se um produto terá boa saída a partir de vendas no mês,
-variação de preço e semanas em estoque. Os dados são simulados pelo próprio script, para estudo.
-Mostra a acurácia, o peso de cada informação e salva o desenho da árvore em `arvore_decisao.png`.
+## Análise de produto com árvore de decisão
+
+[`Projetos/AnalisedeProduto.py`](./Projetos/AnalisedeProduto.py)
+
+Meu primeiro contato com machine learning. O script tenta prever se um produto vai ter boa saída olhando as vendas do mês, a variação de preço e quanto tempo ele está parado no estoque. Os dados são inventados pelo próprio script, é só pra estudo.
+
+No final ele mostra a acurácia, o que mais pesou na decisão e salva o desenho da árvore em `arvore_decisao.png`.
 
 ```bash
 pip install scikit-learn pandas matplotlib
@@ -29,4 +30,5 @@ python Projetos/AnalisedeProduto.py
 ```
 
 ## Aulas
-`Aulas/` traz os primeiros exercícios com pyautogui (abrir programas, digitar, clicar).
+
+Na pasta `Aulas/` estão os primeiros testes com `pyautogui`: abrir programa, digitar e clicar.
